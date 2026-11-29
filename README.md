@@ -3,7 +3,7 @@
 Flight going the long way round? One button lands you at the next flight master, where
 Blizzard's own doesn't appear.
 
-For WoW Forever.
+For WoW Forever. Does one job: lands you at the next flight master.
 
 ![On a flight path above the action bar: before, only FlareUI's Flight Timer bar to
 Stormwind; with Meio Next Stop, a "Get off at next stop" button beside it](docs/before-after.png)
@@ -21,7 +21,7 @@ Stormwind; with Meio Next Stop, a "Get off at next stop" button beside it](docs/
 - Leaves vehicles too, when Blizzard's leave button is missing
 - Flight paths only: boats and zeppelins can't be stopped, the game has no way to ask
 
-Settings: Esc > Options > AddOns > MeioNextStop, or `/nextstop`.
+Settings: Esc > Options > AddOns > MeioNextStop, or `/nextstop`. New extras start off.
 
 ## Install
 
