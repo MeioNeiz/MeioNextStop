@@ -11,8 +11,9 @@ Stormwind; with Meio Next Stop, a "Get off at next stop" button beside it](docs/
 ## What it does
 
 - Click it during a flight to land at the next flight master
-- Says where that is: hover it for "Next stop: Sentinel Hill" (with the time to it when
-  [Meio Flight Times](https://addons.wago.io/addons/meioflighttimes) is on)
+- The button shows the next stop throughout the flight, with a countdown when
+  a flight time is available (requires
+  [Meio Flight Times](https://addons.wago.io/addons/meioflighttimes))
 
 ![Hovering the button: "Next stop: Sentinel Hill, ~0:58" with Meio Flight Times on](docs/taxi.png)
 - Works in combat

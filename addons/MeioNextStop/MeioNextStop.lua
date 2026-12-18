@@ -111,7 +111,8 @@ local function Track()
 end
 
 local function ShortName(name)
-    return name and name:match("^([^,]+)") or name
+    -- zhCN/zhTW names use a full-width comma
+    return name and (name:match("^(.-)，") or name:match("^([^,]+)")) or name
 end
 
 -- the point the flight reaches next, and seconds to landing there when MeioFlightTimes knows
@@ -139,6 +140,17 @@ end
 function ns.FlareBarOff()
     local loaded = C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("FlareUI")
     return loaded and not ns.FlareBar()
+end
+
+-- the stop on the label all flight, so nobody has to hover to see where it lands
+local function OffAt()
+    local name, secs = NextStop()
+    if not name then return "Get off at next stop" end
+    local time = secs and (" (%s)"):format(Clock(secs)) or ""
+    if flight and name == flight.names[#flight.names] then
+        return ("Last stop: %s%s"):format(ShortName(name), time)
+    end
+    return ("Get off at %s%s"):format(ShortName(name), time)
 end
 
 local besideBar = false
@@ -190,11 +202,13 @@ local function Update()
         label:SetText(MOVE_HINT)
         btn:SetEnabled(true)
         btn:Show()
-    elseif taxi or vehicle then
-        local landing = landingAt and "Landing at " .. ShortName(landingAt)
-            or "Landing at next stop"
-        label:SetText(taxi and (requested and landing or "Get off at next stop")
-            or VEHICLE_TITLE)
+    elseif taxi then
+        label:SetText(requested and (landingAt and "Landing at " .. ShortName(landingAt)
+            or "Landing at next stop") or OffAt())
+        btn:SetEnabled(not requested)
+        btn:Show()
+    elseif vehicle then
+        label:SetText(VEHICLE_TITLE)
         btn:SetEnabled(not requested)
         btn:Show()
     else
@@ -317,6 +331,12 @@ end)
 C_Timer.NewTicker(2, Update)
 C_Timer.NewTicker(0.25, function()
     if flight and UnitOnTaxi("player") then Track() end
+end)
+-- the time to the stop on the label counts down
+C_Timer.NewTicker(1, function()
+    if btn:IsShown() and not btn.moving and not placing and UnitOnTaxi("player") then
+        Update()
+    end
 end)
 if TakeTaxiNode then hooksecurefunc("TakeTaxiNode", OnTake) end
 

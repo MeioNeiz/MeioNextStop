@@ -1,5 +1,10 @@
 # MeioNextStop
 
+## 2.2.0
+
+- The landing button now shows the next stop and a countdown when times are known.
+  Chinese stop names now shorten correctly.
+
 ## 2.1.0
 
 - Names the next stop: hover the button for "Next stop: Sentinel Hill", and after a click it
